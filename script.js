@@ -1,13 +1,26 @@
-let itemLista = document.querySelector('#itemLista')
-let btnAdd = document.querySelector('#btnAdd');
-let lista = document.getElementById('lista')
+let inputTarefa = document.querySelector('#inputTarefa');
+let btnAdicionar = document.querySelector('#btnAdicionar');
+let listaTarefas = document.getElementById('listaTarefas');
+let mensagem = document.querySelector('#mensagem');
 
-btnAdd.addEventListener('click', () => {
+btnAdicionar.addEventListener('click', () => {
+
+    if (inputTarefa.value == '') {
+        mensagem.innerText = 'Tarefa vazia'
+        mensagem.className = 'text-danger fw-bold'
+    }
+    else{
 
     const li = document.createElement('li')
 
-    li.innerText = itemLista.value
+    li.innerText = inputTarefa.value
     
-    lista.appendChild(li)
+    listaTarefas.appendChild(li)
+
+    inputTarefa.value = ''
+    
+    mensagem.innerText = 'Tarefa adicionada com sucesso!'
+    mensagem.className = 'text-success fw-bold'
+    }
 
 });
