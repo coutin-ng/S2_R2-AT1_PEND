@@ -1,8 +1,13 @@
-let textoExemplo = document.querySelector('#textoExemplo')
-let btnMudar = document.querySelector('#btnMudar');
+let itemLista = document.querySelector('#itemLista')
+let btnAdd = document.querySelector('#btnAdd');
+let lista = document.getElementById('lista')
 
-btnMudar.addEventListener('click', () => {
+btnAdd.addEventListener('click', () => {
 
-    textoExemplo.innerHTML = 'Texto alterado 👍'
+    const li = document.createElement('li')
+
+    li.innerText = itemLista.value
+    
+    lista.appendChild(li)
 
 });
