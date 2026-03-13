@@ -9,18 +9,27 @@ btnAdicionar.addEventListener('click', () => {
         mensagem.innerText = 'Tarefa vazia'
         mensagem.className = 'text-danger fw-bold'
     }
-    else{
+    else {
 
-    const li = document.createElement('li')
+        const li = document.createElement('li')
 
-    li.innerText = inputTarefa.value
-    
-    listaTarefas.appendChild(li)
+        let btnExcluir = document.createElement('button')
+        btnExcluir.innerText = 'Remover';
+        btnExcluir.classList.add('btn','btn-danger', 'btn-sm', 'ms-3');
 
-    inputTarefa.value = ''
-    
-    mensagem.innerText = 'Tarefa adicionada com sucesso!'
-    mensagem.className = 'text-success fw-bold'
+        li.innerText = inputTarefa.value
+
+        li.appendChild(btnExcluir)
+
+        listaTarefas.appendChild(li)
+
+        inputTarefa.value = ''
+
+        mensagem.innerText = 'Tarefa adicionada com sucesso!'
+        mensagem.className = 'text-success fw-bold'
+
+        btnExcluir.addEventListener('click', () => {
+            li.remove()
+        });
     }
-
 });
